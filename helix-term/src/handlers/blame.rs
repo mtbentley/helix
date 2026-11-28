@@ -70,7 +70,10 @@ pub(super) fn register_hooks(handlers: &Handlers) {
             let trust_full = event
                 .editor
                 .workspace_trust
-                .query_for_file(&event.path, helix_loader::workspace_trust::TrustQuery::Git)
+                .query(
+                    doc!(event.editor, &event.doc).workspace_root(),
+                    helix_loader::workspace_trust::TrustQuery::Git,
+                )
                 .is_trusted();
             helix_event::send_blocking(
                 &tx,
